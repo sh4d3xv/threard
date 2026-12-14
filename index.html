@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ee4d2d">
+  <meta name="description" content="Buat ide konten Threads affiliate Shopee dengan bantuan AI.">
+  <title>Threads Generator | Affiliate Shopee</title>
+  <style>
+    :root{color-scheme:light;--primary:#ee4d2d;--primary-dark:#d73211;--soft:#fff3ef;--bg:#f5f6f8;--card:#fff;--text:#202532;--muted:#727987;--line:#e7e9ee;--green:#15966b;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .shell{max-width:760px;margin:auto;padding:24px 16px 56px}.hero{padding:26px;border-radius:24px;background:linear-gradient(130deg,#ed4b2b,#ff784c);color:#fff;box-shadow:0 12px 30px #ee4d2d2b}
+    .tag{display:inline-flex;padding:5px 10px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff20;font-size:11px;font-weight:800;letter-spacing:.08em}.hero h1{margin:12px 0 4px;font-size:clamp(25px,5vw,34px);line-height:1.15}.hero p{margin:0;color:#fffE;font-size:14px}
+    .panel{margin-top:16px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:0 4px 18px #18203308}.panel h2{margin:0 0 4px;font-size:17px}.hint{margin:0 0 17px;color:var(--muted);font-size:13px}.field{margin-top:14px}.field label{display:block;margin-bottom:6px;font-size:13px;font-weight:700}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid #dfe2e8;border-radius:11px;background:#fff;color:var(--text);font:inherit;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #ee4d2d18}.field textarea{min-height:86px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.upload{display:block;padding:16px;border:1.5px dashed #f3a18f;border-radius:12px;background:var(--soft);text-align:center;color:var(--primary-dark);cursor:pointer;font-weight:700}.upload small{display:block;color:var(--muted);font-weight:400}.upload input{display:none}.preview{display:none;max-width:130px;max-height:130px;object-fit:cover;border-radius:12px;margin-top:12px}.btn{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:var(--primary);color:white;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}.btn:hover{background:var(--primary-dark)}.btn:disabled{opacity:.6;cursor:wait}.status{min-height:22px;margin-top:10px;color:var(--muted);font-size:13px;text-align:center}.result{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fbfbfc;font-size:14px;min-height:120px}.result-actions{display:flex;gap:10px;margin-top:12px}.secondary{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--text);font-weight:700;cursor:pointer}.secondary:disabled{opacity:.45;cursor:not-allowed}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+    @media(max-width:520px){.shell{padding:14px 12px 40px}.hero{padding:22px}.panel{padding:16px}.two{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><span class="tag">AI CONTENT TOOL</span><h1>Threads Generator</h1><p>Bikin konten affiliate Shopee yang siap diedit dan diposting.</p></header>
+    <section class="panel">
+      <h2>Detail produk</h2><p class="hint">Isi informasi produk supaya hasil kontennya nggak ngarang.</p>
+      <form id="generatorForm">
+        <div class="field"><label for="product">Nama produk *</label><input id="product" maxlength="160" required placeholder="Contoh: Lampu tidur LED minimalis"></div>
+        <div class="field"><label for="details">Detail atau keunggulan produk</label><textarea id="details" maxlength="1200" placeholder="Harga, fitur, bahan, manfaat, promo, atau target pembeli..."></textarea></div>
+        <div class="field"><label for="url">Link Shopee (opsional)</label><input id="url" type="url" maxlength="500" placeholder="https://shopee.co.id/..."></div>
+        <div class="two">
+          <div class="field"><label for="style">Gaya tulisan</label><select id="style"><option value="Santai, natural, seperti pengguna Threads">Santai & natural</option><option value="Persuasif, fokus manfaat dan alasan membeli">Persuasif</option><option value="Lucu, ringan, dan relatable">Lucu & relatable</option><option value="Storytelling dengan pembuka yang menarik">Storytelling</option><option value="Review jujur, informatif, tidak berlebihan">Review informatif</option></select></div>
+          <div class="field"><label for="count">Jumlah variasi</label><select id="count"><option value="1">1 konten</option><option value="3" selected>3 konten</option><option value="5">5 konten</option></select></div>
+        </div>
+        <div class="field"><label>Foto produk (opsional)</label><label class="upload" for="photo">＋ Pilih foto produk<small>JPG, PNG, atau WEBP. Maksimal 5 MB.</small><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="preview" class="preview" alt="Preview foto produk"></div>
+        <button class="btn" id="generate" type="submit">Buat konten Threads</button><div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <section class="panel"><h2>Hasil konten</h2><p class="hint">Hasil AI muncul di bawah ini. Cek ulang detail dan klaim produk sebelum diposting.</p><div class="result" id="result">Hasil konten akan muncul di sini...</div><div class="result-actions"><button class="secondary" id="copy" type="button" disabled>Salin hasil</button><button class="secondary" id="download" type="button" disabled>Unduh .txt</button></div></section>
+    <div class="footer">Threads Generator · Powered by Gemini</div>
+  </main>
+<script>
+const form=document.querySelector('#generatorForm'),photoInput=document.querySelector('#photo'),preview=document.querySelector('#preview'),statusEl=document.querySelector('#status'),resultEl=document.querySelector('#result'),generateBtn=document.querySelector('#generate'),copyBtn=document.querySelector('#copy'),downloadBtn=document.querySelector('#download');
+let imageData=null,lastResult='';
+photoInput.addEventListener('change',()=>{const file=photoInput.files?.[0];imageData=null;preview.style.display='none';if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){statusEl.textContent='Format foto harus JPG, PNG, atau WEBP.';photoInput.value='';return}if(file.size>5*1024*1024){statusEl.textContent='Ukuran foto maksimal 5 MB.';photoInput.value='';return}const reader=new FileReader();reader.onload=()=>{imageData={mimeType:file.type,data:String(reader.result).split(',')[1]};preview.src=String(reader.result);preview.style.display='block';statusEl.textContent='Foto siap digunakan.'};reader.onerror=()=>statusEl.textContent='Gagal membaca foto.';reader.readAsDataURL(file)});
+form.addEventListener('submit',async e=>{e.preventDefault();const product=document.querySelector('#product').value.trim();if(!product)return;generateBtn.disabled=true;generateBtn.textContent='Sedang membuat...';statusEl.textContent='Menghubungi Gemini AI...';resultEl.textContent='Sedang menyusun konten...';copyBtn.disabled=true;downloadBtn.disabled=true;
+try{const response=await fetch('/api/apigenerate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product,details:document.querySelector('#details').value.trim(),url:document.querySelector('#url').value.trim(),style:document.querySelector('#style').value,count:Number(document.querySelector('#count').value),image:imageData})});const data=await response.json();if(!response.ok)throw new Error(data?.error?.message||'Gagal membuat konten.');const text=data?.text;if(!text)throw new Error('Gemini tidak mengembalikan teks. Coba lagi.');lastResult=text;resultEl.textContent=text;copyBtn.disabled=false;downloadBtn.disabled=false;statusEl.textContent='Konten berhasil dibuat.'}
+catch(err){resultEl.textContent='';statusEl.textContent=err.message||'Terjadi kesalahan.'}
+finally{generateBtn.disabled=false;generateBtn.textContent='Buat konten Threads'}});
+copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastResult);statusEl.textContent='Hasil berhasil disalin.'}catch{statusEl.textContent='Clipboard tidak tersedia di browser ini.'}});
+downloadBtn.addEventListener('click',()=>{const blob=new Blob([lastResult],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='threads-content.txt';a.click();URL.revokeObjectURL(url)});
+</script>
+</body>
+</html>
